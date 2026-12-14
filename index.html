@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maçãs do amor artesanais por encomenda. Opções pequenas, médias e grandes, maçãs Fuji e Gala e coberturas nas cores bordô, azul e amarelo. Encomendas em pacotes de 10, 20, 50 ou 100 unidades.">
+  <meta name="theme-color" content="#8f1730">
+  <title>Maçãs do Amor | Encomendas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Rye&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #8f1730;
+      --wine-dark: #551020;
+      --wine-light: #c52d4a;
+      --cream: #fff9f0;
+      --paper: #fff;
+      --ink: #35242a;
+      --muted: #75636a;
+      --gold: #e7b95c;
+      --blue: #2368b7;
+      --yellow: #e9b916;
+      --green: #25834d;
+      --shadow: 0 12px 30px rgba(70, 20, 35, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Nunito", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 50px 20px 44px;
+      color: #fff;
+      text-align: center;
+      background:
+        radial-gradient(circle at 83% 22%, rgba(255, 213, 151, .20), transparent 24%),
+        radial-gradient(circle at 12% 100%, rgba(255, 255, 255, .12), transparent 30%),
+        linear-gradient(135deg, var(--wine-dark), var(--wine), #b52a42);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -125px; left: -50px; }
+    .hero::after { right: -70px; bottom: -145px; width: 270px; height: 270px; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-kicker {
+      margin: 0 0 8px;
+      color: #ffe4a9;
+      font-size: .83rem;
+      font-weight: 900;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Rye", Georgia, serif;
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      text-shadow: 0 3px 0 rgba(0,0,0,.12);
+    }
+    .hero-copy {
+      max-width: 650px;
+      margin: 14px auto 0;
+      color: #fff1ec;
+      font-size: 1.08rem;
+    }
+    .hero-decoration {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      margin: 26px auto 0;
+    }
+    .mini-apple {
+      display: inline-grid;
+      width: 45px;
+      height: 45px;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.65);
+      border-radius: 48% 48% 45% 45%;
+      background: linear-gradient(145deg, #ff8790, #b20e2a 70%);
+      box-shadow: inset 6px 5px 8px rgba(255,255,255,.24), 0 5px 10px rgba(0,0,0,.18);
+      font-size: 1.5rem;
+    }
+    .mini-apple.blue { background: linear-gradient(145deg, #8dccff, #1856a3 72%); }
+    .mini-apple.yellow { background: linear-gradient(145deg, #fff2a2, #d59b00 72%); }
+
+    .menu {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 3px 14px rgba(50,20,25,.08);
+      backdrop-filter: blur(8px);
+    }
+    .menu a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--wine-dark);
+      font-size: .94rem;
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .menu a:hover, .menu a:focus-visible { color: #fff; background: var(--wine); outline: none; }
+
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 58px; }
+    section { scroll-margin-top: 82px; }
+    .section-heading {
+      margin: 0 auto 8px;
+      color: var(--wine-dark);
+      font-family: "Rye", Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      font-weight: 400;
+      text-align: center;
+    }
+    .section-intro { max-width: 730px; margin: 0 auto 25px; color: var(--muted); text-align: center; }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .price-card {
+      overflow: hidden;
+      border: 1px solid #f0dddd;
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .price-card > header { padding: 19px 14px 15px; color: #fff; background: var(--wine); text-align: center; }
+    .price-card.medium > header { background: #ad7137; }
+    .price-card.large > header { background: #4f7045; }
+    .price-card h3 { margin: 0; font-family: "Rye", Georgia, serif; font-size: 1.45rem; font-weight: 400; }
+    .unit-price {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 12px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 999px;
+      background: rgba(255,255,255,.13);
+      font-size: .92rem;
+      font-weight: 900;
+    }
+    .table-wrap { padding: 10px 13px 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 10px 5px; border-bottom: 1px solid #f1e6e4; }
+    th { color: var(--muted); font-size: .76rem; letter-spacing: .035em; text-align: left; text-transform: uppercase; }
+    td:last-child, th:last-child { color: var(--wine-dark); font-weight: 900; text-align: right; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .minimum-note { margin: 8px 0 0; color: var(--muted); font-size: .82rem; text-align: center; }
+
+    .apple-section, .colors-section, .order-section { margin-top: 58px; }
+    .apple-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 22px; }
+    .apple-card {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 21px;
+      border: 1px solid #f0d9d9;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .fruit-symbol {
+      flex: 0 0 74px;
+      display: grid;
+      width: 74px;
+      height: 74px;
+      place-items: center;
+      border-radius: 22px;
+      background: #fff1ed;
+      font-size: 2.8rem;
+    }
+    .fruit-symbol.gala { background: #fff5dc; }
+    .apple-card h3 { margin: 0 0 4px; color: var(--wine-dark); font-size: 1.2rem; }
+    .apple-card p { margin: 0; color: var(--muted); }
+    .apple-tag { display: inline-block; margin-bottom: 5px; color: #537047; font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+
+    .color-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; margin-top: 22px; }
+    .color-card {
+      padding: 21px 15px;
+      border: 1px solid #f0dddd;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .candy-apple {
+      position: relative;
+      width: 90px;
+      height: 96px;
+      margin: 13px auto 18px;
+      border: 2px solid rgba(90,20,25,.16);
+      border-radius: 47% 47% 43% 43% / 45% 45% 53% 53%;
+      box-shadow: inset 9px 7px 12px rgba(255,255,255,.36), inset -8px -9px 13px rgba(0,0,0,.12), 0 8px 12px rgba(60,20,20,.13);
+    }
+    .candy-apple::before {
+      content: "";
+      position: absolute;
+      top: -19px;
+      left: 42px;
+      width: 7px;
+      height: 27px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(90deg, #8c572e, #d6a064, #87512a);
+      transform: rotate(5deg);
+    }
+    .candy-apple::after {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 15px;
+      width: 28px;
+      height: 15px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.52);
+      filter: blur(2px);
+      transform: rotate(-27deg);
+    }
+    .candy-apple.wine { background: linear-gradient(140deg, #ff7180 0%, #c20d2f 43%, #780b22 100%); }
+    .candy-apple.blue { background: linear-gradient(140deg, #9bd6ff 0%, #2175d0 43%, #104078 100%); }
+    .candy-apple.yellow { background: linear-gradient(140deg, #fff2a0 0%, #f0c51e 48%, #b47d00 100%); }
+    .color-card h3 { margin: 0 0 4px; color: var(--wine-dark); font-size: 1.18rem; }
+    .color-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .order-panel {
+      max-width: 760px;
+      margin: 22px auto 0;
+      padding: 25px;
+      border: 1px solid #f0d9d9;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .order-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { color: var(--wine-dark); font-weight: 900; }
+    .field select, .field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #dec9cd;
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fffdfb;
+      font: inherit;
+    }
+    .field select:focus, .field input:focus { border-color: var(--wine); outline: 3px solid rgba(143,23,48,.12); }
+    .order-total {
+      margin: 18px 0 12px;
+      padding: 16px;
+      border-radius: 13px;
+      background: #fff2e6;
+      text-align: center;
+    }
+    .order-total span { display: block; color: var(--muted); font-weight: 800; }
+    .order-total strong { color: var(--wine-dark); font-size: 1.8rem; }
+    .order-button, .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--green);
+      font: inherit;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .order-button { width: 100%; }
+    .order-button:hover, .whatsapp-button:hover { background: #17683b; }
+    .order-note { margin: 10px 0 0; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    .contact {
+      margin-top: 58px;
+      padding: 30px 20px;
+      border-radius: 20px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--wine-dark), var(--wine));
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .contact h2 { margin: 0 0 8px; font-family: "Rye", Georgia, serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 400; }
+    .contact p { margin: 6px 0; color: #ffeded; }
+    .contact .whatsapp-button { margin: 13px 0 8px; background: #d8f4dd; color: #183b26; }
+    .contact .whatsapp-button:hover { background: #fff; }
+    .creator-contact { font-size: .9rem; opacity: .88; }
+    footer { padding: 18px; color: #f9e9e9; background: #35151e; font-size: .88rem; text-align: center; }
+    footer p { margin: 3px 0; }
+
+    @media (max-width: 850px) {
+      .price-grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 40px 16px 35px; }
+      main { width: min(100% - 24px, 540px); padding-top: 28px; }
+      .apple-grid, .color-grid, .order-grid { grid-template-columns: 1fr; }
+      .apple-card { padding: 17px; }
+      .order-panel { padding: 18px; }
+      .menu { gap: 1px; }
+      .menu a { padding: 8px 9px; font-size: .86rem; }
+      th, td { padding: 9px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">Feitas com carinho</p>
+      <h1>Maçãs do Amor</h1>
+      <p class="hero-copy">Maçãs do amor para adoçar festas, comemorações e momentos especiais, a melhor maça mais crocante. Confira os tamanhos, as cores e os preços dos pacotes para fazer sua encomenda!</p>
+      <div class="hero-decoration" aria-hidden="true">
+        <span class="mini-apple">♥</span>
+        <span class="mini-apple blue">♥</span>
+        <span class="mini-apple yellow">♥</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="#precos">Preços</a>
+    <a href="#macas">Tipos de maçã</a>
+    <a href="#cores">Cores</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <main>
+    <section id="precos" aria-labelledby="prices-title">
+      <h2 class="section-heading" id="prices-title">Tabela de preços</h2>
+      <p class="section-intro">Trabalhamos com maçãs pequenas, médias e grandes. Os preços são tabelados para pacotes de 10, 30, 50 ou 100 unidades.</p>
+
+      <div class="price-grid">
+        <article class="price-card small">
+          <header><h3>Maçã pequena</h3><span class="unit-price">R$ 4,00 por unidade</span></header>
+          <div class="table-wrap">
+            <table aria-label="Preços das maçãs pequenas"><thead><tr><th>Quantidade</th><th>Valor total</th></tr></thead>
+              <tbody>
+                <tr><td>10 unidades</td><td>R$ 40,00</td></tr>
+                <tr><td>30 unidades</td><td>R$ 120,00</td></tr>
+                <tr><td>50 unidades</td><td>R$ 200,00</td></tr>
+                <tr><td>100 unidades</td><td>R$ 400,00</td></tr>
+              </tbody>
+            </table>
+            <p class="minimum-note">Preço unitário: R$ 4,00</p>
+          </div>
+        </article>
+
+        <article class="price-card medium">
+          <header><h3>Maçã média</h3><span class="unit-price">R$ 6,00 por unidade</span></header>
+          <div class="table-wrap">
+            <table aria-label="Preços das maçãs médias"><thead><tr><th>Quantidade</th><th>Valor total</th></tr></thead>
+              <tbody>
+                <tr><td>10 unidades</td><td>R$ 60,00</td></tr>
+                <tr><td>30 unidades</td><td>R$ 180,00</td></tr>
+                <tr><td>50 unidades</td><td>R$ 300,00</td></tr>
+                <tr><td>100 unidades</td><td>R$ 600,00</td></tr>
+              </tbody>
+            </table>
+            <p class="minimum-note">Preço unitário: R$ 6,00</p>
+          </div>
+        </article>
+
+        <article class="price-card large">
+          <header><h3>Maçã grande</h3><span class="unit-price">R$ 7,50 por unidade</span></header>
+          <div class="table-wrap">
+            <table aria-label="Preços das maçãs grandes"><thead><tr><th>Quantidade</th><th>Valor total</th></tr></thead>
+              <tbody>
+                <tr><td>10 unidades</td><td>R$ 75,00</td></tr>
+                <tr><td>30 unidades</td><td>R$ 225,00</td></tr>
+                <tr><td>50 unidades</td><td>R$ 375,00</td></tr>
+                <tr><td>100 unidades</td><td>R$ 750,00</td></tr>
+              </tbody>
+            </table>
+            <p class="minimum-note">Preço unitário: R$ 7,50</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="apple-section" id="macas" aria-labelledby="apple-title">
+      <h2 class="section-heading" id="apple-title">Tipos de maçã utilizados</h2>
+      <p class="section-intro">As opções de maçã utilizadas na produção são Fuji e Gala.</p>
+      <div class="apple-grid">
+        <article class="apple-card">
+          <span class="fruit-symbol" aria-hidden="true">🍎</span>
+          <div><span class="apple-tag">Opção de maçã</span><h3>Maçã Fuji</h3><p>Conhecida pela textura crocante e pelo sabor doce.</p></div>
+        </article>
+        <article class="apple-card">
+          <span class="fruit-symbol gala" aria-hidden="true">🍎</span>
+          <div><span class="apple-tag">Opção de maçã</span><h3>Maçã Gala</h3><p>Tem sabor suave e textura delicada.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="colors-section" id="cores" aria-labelledby="colors-title">
+      <h2 class="section-heading" id="colors-title">Cores de corante</h2>
+      <p class="section-intro">Escolha a cor da cobertura para deixar sua encomenda do seu jeito.</p>
+      <div class="color-grid">
+        <article class="color-card"><div class="candy-apple wine" aria-hidden="true"></div><h3>Bordô</h3><p>Uma cor intensa e clássica.</p></article>
+        <article class="color-card"><div class="candy-apple blue" aria-hidden="true"></div><h3>Azul</h3><p>Uma opção alegre e chamativa.</p></article>
+        <article class="color-card"><div class="candy-apple yellow" aria-hidden="true"></div><h3>Amarelo</h3><p>Uma opção vibrante e divertida.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <h2 id="contact-title">Faça sua encomenda!</h2>
+      <p>Entre em contato para consultar disponibilidade e combinar seu pedido.</p>
+      <a class="whatsapp-button" href="https://wa.me/5512981246352" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
+      <p>Produtora Égle Maria: (12) 98124-6352</p>
+      <p class="creator-contact">Criador do site Mateus Augusto: (12) 98876-0993</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Maçãs do Amor</p>
+    <p>Encomendas feitas com carinho.</p>
+  </footer>
+
+</body>
+</html>
